@@ -1,10 +1,47 @@
 # VoiceBox
 
-**Text in, speech out, and no model anywhere.** A small speech synthesizer in Rust: a 205 KB engine,
-plus about 200 KB for a voice. English and Italian, no dependencies, no network, and hundreds of times
-faster than real time on a laptop.
+**TLDR; The lightest possible Text-To-Speech system I could come up with.** 
 
-**[Listen to it](https://curzel.it/voicebox/)**
+A small speech synthesizer, inspired by [SAM](https://en.wikipedia.org/wiki/Software_Automatic_Mouth) and written in Rust.
+
+A 205 KB engine, plus about 200 KB for a voice. English and Italian, no dependencies, no network, and hundreds of times faster than real time.
+
+**[Try it out here](https://curzel.it/voicebox/)**
+
+## Voices
+
+Voices are separate files, so you ship only the ones you need. More bytes sound better, and the cheapest ones need no file at all.
+
+| Voice | Rich | Cheap | Cheapest |
+| --- | --- | --- | --- |
+| English woman | `en-female-rich.vbu`, 870&nbsp;KB | `en-female.vbu`, 217&nbsp;KB | `Voice::woman()`, 0&nbsp;KB |
+| English man | `en-male-rich.vbu`, 824&nbsp;KB | `en-male.vbu`, 213&nbsp;KB | `Voice::man()`, 0&nbsp;KB |
+| Italian woman | `it-female-rich.vbu`, 748&nbsp;KB | `it-female.vbu`, 185&nbsp;KB | `Voice::woman()`, 0&nbsp;KB |
+| Italian man | `it-male-rich.vbu`, 732&nbsp;KB | `it-male.vbu`, 187&nbsp;KB | `Voice::man()`, 0&nbsp;KB |
+
+## Writing for it
+
+- **Punctuation** sets the pauses and the tune.
+- **Emphasis** is `*stars*` or CAPITALS.
+- **Titles** before a name are said whole: `Dr. Smith`. Other abbreviations are not expanded.
+- **Numbers** are read digit by digit, so write "forty-two".
+- **A word that comes out wrong** can be spelled in ARPABET:
+  `opts.lexicon.insert("yacht".into(), "Y AA1 T".into())`.
+
+## Will it run on my hardware?
+
+| One core of... | CPU while speaking | faster than real time |
+| --- | --- | --- |
+| MacBook Air, Apple M3 | 0.2% | about 600× |
+| NanoPi R76S, Cortex-A72 at 2.2 GHz | 0.9% | about 110× |
+| NanoPi R76S, Cortex-A53 at 2.0 GHz | 2.2% | about 46× |
+
+An 8 second line peaks at 2.1 MB of memory rendered whole, or 45 KB streamed with `UnitStream`.
+
+- **Raspberry Pi and the like:** yes, easily.
+- **ESP32, ESP32-S3:** it should fit, streamed, with about 500 KB of flash. Nobody has tried yet.
+- **Chips with no floating-point unit** (ESP32-C3): unlikely to keep up.
+- **Arduino Uno, Nano, Mega:** no, too little memory.
 
 ## Quick start
 
@@ -43,42 +80,6 @@ You get samples back; playing them is up to your app. The rest of the API is in
 
 It also runs on Swift, Android, Kotlin Multiplatform and JavaScript:
 [docs/platforms.md](docs/platforms.md) has the setup and an example for each.
-
-## Voices
-
-Voices are separate files, so you ship only the ones you need. More bytes sound better, and the cheapest
-ones need no file at all.
-
-| voice | rich | cheap | cheapest |
-| --- | --- | --- | --- |
-| English woman | `en-female-rich.vbu`, 870&nbsp;KB | `en-female.vbu`, 217&nbsp;KB | `Voice::woman()`, no file |
-| English man | `en-male-rich.vbu`, 824&nbsp;KB | `en-male.vbu`, 213&nbsp;KB | `Voice::man()`, no file |
-| Italian woman | `it-female-rich.vbu`, 748&nbsp;KB | `it-female.vbu`, 185&nbsp;KB | `Voice::woman()`, no file |
-| Italian man | `it-male-rich.vbu`, 732&nbsp;KB | `it-male.vbu`, 187&nbsp;KB | `Voice::man()`, no file |
-
-## Writing for it
-
-- **Punctuation** sets the pauses and the tune.
-- **Emphasis** is `*stars*` or CAPITALS.
-- **Titles** before a name are said whole: `Dr. Smith`. Other abbreviations are not expanded.
-- **Numbers** are read digit by digit, so write "forty-two".
-- **A word that comes out wrong** can be spelled in ARPABET:
-  `opts.lexicon.insert("yacht".into(), "Y AA1 T".into())`.
-
-## Will it run on my hardware?
-
-| one core of | CPU while speaking | faster than real time |
-| --- | --- | --- |
-| MacBook Air, Apple M3 | 0.2% | about 600× |
-| NanoPi R76S, Cortex-A72 at 2.2 GHz | 0.9% | about 110× |
-| NanoPi R76S, Cortex-A53 at 2.0 GHz | 2.2% | about 46× |
-
-An 8 second line peaks at 2.1 MB of memory rendered whole, or 45 KB streamed with `UnitStream`.
-
-- **Raspberry Pi and the like:** yes, easily.
-- **ESP32, ESP32-S3:** it should fit, streamed, with about 500 KB of flash. Nobody has tried yet.
-- **Chips with no floating-point unit** (ESP32-C3): unlikely to keep up.
-- **Arduino Uno, Nano, Mega:** no, too little memory.
 
 ## Commands
 
