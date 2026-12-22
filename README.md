@@ -46,22 +46,15 @@ It also runs on Swift, Android, Kotlin Multiplatform and JavaScript:
 
 ## Voices
 
-Voices are separate files, so you ship only the ones you need. Rich ones sound better and take four
-times the space.
+Voices are separate files, so you ship only the ones you need. More bytes sound better, and the cheapest
+ones need no file at all.
 
-| voice | plain | rich | settings |
+| voice | rich | cheap | cheapest |
 | --- | --- | --- | --- |
-| English woman | `en-female.vbu`, 217&nbsp;KB | `en-female-rich.vbu`, 870&nbsp;KB | `Voice::woman()` |
-| English man | `en-male.vbu`, 213&nbsp;KB | `en-male-rich.vbu`, 824&nbsp;KB | `Voice { f0: 85.0, ..Voice::man() }` |
-| Italian woman | `it-female.vbu`, 185&nbsp;KB | `it-female-rich.vbu`, 748&nbsp;KB | `Voice::woman()` |
-| Italian man | `it-male.vbu`, 187&nbsp;KB | `it-male-rich.vbu`, 732&nbsp;KB | `Voice { f0: 104.0, ..Voice::man() }` |
-
-- **No voice file at all:** `Voice::man()`, `Voice::woman()` and `Voice::ai()` also work alone. They
-  sound more robotic.
-- **Add a dictionary** for the common words the spelling rules get wrong: `en.vbd` (64 KB) or `it.vbd`
-  (21 KB).
-- **For Italian**, also set `lang: Lang::It`.
-- **Change any voice** by its fields: `Voice { f0: 120.0, rate: 1.1, ..Voice::ai() }`.
+| English woman | `en-female-rich.vbu`, 870&nbsp;KB | `en-female.vbu`, 217&nbsp;KB | `Voice::woman()`, no file |
+| English man | `en-male-rich.vbu`, 824&nbsp;KB | `en-male.vbu`, 213&nbsp;KB | `Voice::man()`, no file |
+| Italian woman | `it-female-rich.vbu`, 748&nbsp;KB | `it-female.vbu`, 185&nbsp;KB | `Voice::woman()`, no file |
+| Italian man | `it-male-rich.vbu`, 732&nbsp;KB | `it-male.vbu`, 187&nbsp;KB | `Voice::man()`, no file |
 
 ## Writing for it
 
