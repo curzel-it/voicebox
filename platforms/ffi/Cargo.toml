@@ -1,0 +1,20 @@
+[package]
+name = "voicebox-ffi"
+version = "0.15.0"
+edition = "2021"
+license = "MIT"
+description = "VoiceBox behind a C ABI (vb_*): the static library Apple and Kotlin/Native link, and the wasm JavaScript loads."
+publish = false
+
+[lib]
+name = "voicebox_ffi"
+crate-type = ["rlib", "staticlib", "cdylib"]
+
+[dependencies]
+voicebox = { path = "../.." }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

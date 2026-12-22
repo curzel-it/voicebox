@@ -1,0 +1,21 @@
+[package]
+name = "voicebox"
+version = "0.15.0"
+edition = "2021"
+license = "MIT"
+description = "A small speech synthesizer with no model in it - text in, samples out, by formants or by units of measured speech. No dependencies."
+repository = "https://github.com/curzel-it/voicebox"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "voicebox"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

@@ -1,0 +1,4 @@
+module VoiceBoxFFI {
+    header "voicebox.h"
+    export *
+}

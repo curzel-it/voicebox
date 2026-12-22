@@ -1,0 +1,30 @@
+{
+  "name": "voicebox",
+  "version": "0.15.0",
+  "private": true,
+  "description": "A small speech synthesizer with no model in it, compiled to wasm. Voices are separate files: ship only the ones you use.",
+  "license": "MIT",
+  "type": "module",
+  "main": "web/voicebox.js",
+  "types": "web/voicebox.d.ts",
+  "exports": {
+    ".": {
+      "types": "./web/voicebox.d.ts",
+      "default": "./web/voicebox.js"
+    },
+    "./voicebox.wasm": "./web/voicebox.wasm",
+    "./voices/*": "./voices/*"
+  },
+  "files": [
+    "web/voicebox.js",
+    "web/voicebox.d.ts",
+    "web/voicebox.wasm",
+    "voices",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tools/build-web.sh",
+    "test": "node web/test.mjs"
+  }
+}

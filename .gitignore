@@ -1,0 +1,18 @@
+target/
+out/
+*.wav
+.DS_Store
+
+# built by tools/build-*.sh, never committed (web/voicebox.wasm is, so a git install of the npm package works)
+platforms/apple/VoiceBoxFFI.xcframework
+platforms/apple/.build
+platforms/apple/.swiftpm
+platforms/android/voicebox/src/main/jniLibs
+platforms/android/local.properties
+platforms/android/.gradle
+platforms/android/**/build
+platforms/kmp/local.properties
+platforms/kmp/.gradle
+platforms/kmp/.kotlin
+platforms/kmp/**/build
+node_modules/

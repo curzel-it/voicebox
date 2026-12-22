@@ -1,0 +1,4 @@
+# the engine's C door (platforms/apple/include/VoiceBoxFFI/voicebox.h), linked from VoiceBoxFFI.xcframework's static library for the target (the build passes its folder as -libraryPath).
+headers = voicebox.h
+package = voicebox.ffi
+staticLibraries = libvoicebox.a
