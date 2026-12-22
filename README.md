@@ -11,67 +11,16 @@ voice in about 200 KB.
 
 ## Voices
 
-<table>
-  <thead>
-    <tr><th rowspan="2" align="left">line</th><th colspan="2">woman</th><th colspan="2">man</th></tr>
-    <tr><th>plain</th><th>rich</th><th>plain</th><th>rich</th></tr>
-  </thead>
-  <tbody>
-    <tr><th colspan="5" align="left">English</th></tr>
-    <tr>
-      <td>The lights are on, the door is open, and dinner is almost ready.</td>
-      <td align="center"><a href="samples/en-female-1.mp3">▶&nbsp;play</a></td>
-      <td align="center"><a href="samples/en-female-rich-1.mp3">▶&nbsp;play</a></td>
-      <td align="center"><a href="samples/en-male-1.mp3">▶&nbsp;play</a></td>
-      <td align="center"><a href="samples/en-male-rich-1.mp3">▶&nbsp;play</a></td>
-    </tr>
-    <tr>
-      <td>Are you sure you want to leave the party so soon?</td>
-      <td align="center"><a href="samples/en-female-2.mp3">▶&nbsp;play</a></td>
-      <td align="center"><a href="samples/en-female-rich-2.mp3">▶&nbsp;play</a></td>
-      <td align="center"><a href="samples/en-male-2.mp3">▶&nbsp;play</a></td>
-      <td align="center"><a href="samples/en-male-rich-2.mp3">▶&nbsp;play</a></td>
-    </tr>
-    <tr>
-      <td>Text goes in, and speech comes out. There is no model in here, only a small voice and a few rules.</td>
-      <td align="center"><a href="samples/en-female-3.mp3">▶&nbsp;play</a></td>
-      <td align="center"><a href="samples/en-female-rich-3.mp3">▶&nbsp;play</a></td>
-      <td align="center"><a href="samples/en-male-3.mp3">▶&nbsp;play</a></td>
-      <td align="center"><a href="samples/en-male-rich-3.mp3">▶&nbsp;play</a></td>
-    </tr>
-    <tr><td><em>voice file</em></td><td align="center"><code>en-female.vbu</code><br>217&nbsp;KB</td><td align="center"><code>en-female-rich.vbu</code><br>870&nbsp;KB</td><td align="center"><code>en-male.vbu</code><br>213&nbsp;KB</td><td align="center"><code>en-male-rich.vbu</code><br>824&nbsp;KB</td></tr>
-    <tr><td><em>settings</em></td><td colspan="2" align="center"><code>Voice::woman()</code></td><td colspan="2" align="center"><code>Voice { f0: 85.0, ..Voice::man() }</code></td></tr>
-  </tbody>
-  <tbody>
-    <tr><th colspan="5" align="left">Italian</th></tr>
-    <tr>
-      <td>Le luci sono accese, la porta è aperta, e la cena è quasi pronta.</td>
-      <td align="center"><a href="samples/it-female-1.mp3">▶&nbsp;play</a></td>
-      <td align="center"><a href="samples/it-female-rich-1.mp3">▶&nbsp;play</a></td>
-      <td align="center"><a href="samples/it-male-1.mp3">▶&nbsp;play</a></td>
-      <td align="center"><a href="samples/it-male-rich-1.mp3">▶&nbsp;play</a></td>
-    </tr>
-    <tr>
-      <td>Sei sicuro di voler partire senza salutare nessuno?</td>
-      <td align="center"><a href="samples/it-female-2.mp3">▶&nbsp;play</a></td>
-      <td align="center"><a href="samples/it-female-rich-2.mp3">▶&nbsp;play</a></td>
-      <td align="center"><a href="samples/it-male-2.mp3">▶&nbsp;play</a></td>
-      <td align="center"><a href="samples/it-male-rich-2.mp3">▶&nbsp;play</a></td>
-    </tr>
-    <tr>
-      <td>Entra una frase, ed esce una voce. Qui dentro non abita nessun modello, solo una piccola voce e poche regole.</td>
-      <td align="center"><a href="samples/it-female-3.mp3">▶&nbsp;play</a></td>
-      <td align="center"><a href="samples/it-female-rich-3.mp3">▶&nbsp;play</a></td>
-      <td align="center"><a href="samples/it-male-3.mp3">▶&nbsp;play</a></td>
-      <td align="center"><a href="samples/it-male-rich-3.mp3">▶&nbsp;play</a></td>
-    </tr>
-    <tr><td><em>voice file</em></td><td align="center"><code>it-female.vbu</code><br>185&nbsp;KB</td><td align="center"><code>it-female-rich.vbu</code><br>748&nbsp;KB</td><td align="center"><code>it-male.vbu</code><br>187&nbsp;KB</td><td align="center"><code>it-male-rich.vbu</code><br>732&nbsp;KB</td></tr>
-    <tr><td><em>settings</em></td><td colspan="2" align="center"><code>Voice::woman()</code></td><td colspan="2" align="center"><code>Voice { f0: 104.0, ..Voice::man() }</code></td></tr>
-  </tbody>
-</table>
+**[Listen to the samples](https://curzel.it/voicebox/)**: every voice, in English and Italian.
 
-Three synthetic voices need no file at all: [man](samples/formant-man.mp3),
-[woman](samples/formant-woman.mp3) and [ai](samples/formant-ai.mp3).
+| voice | plain | rich | settings |
+| --- | --- | --- | --- |
+| English woman | `en-female.vbu`, 217&nbsp;KB | `en-female-rich.vbu`, 870&nbsp;KB | `Voice::woman()` |
+| English man | `en-male.vbu`, 213&nbsp;KB | `en-male-rich.vbu`, 824&nbsp;KB | `Voice { f0: 85.0, ..Voice::man() }` |
+| Italian woman | `it-female.vbu`, 185&nbsp;KB | `it-female-rich.vbu`, 748&nbsp;KB | `Voice::woman()` |
+| Italian man | `it-male.vbu`, 187&nbsp;KB | `it-male-rich.vbu`, 732&nbsp;KB | `Voice { f0: 104.0, ..Voice::man() }` |
+
+Three synthetic voices need no file at all: `Voice::man()`, `Voice::woman()` and `Voice::ai()`.
 
 - **Voices come separately from the engine**, so you ship only the ones you need and save the space.
 - **Add a dictionary** for the common words the spelling rules get wrong: `en.vbd` (64 KB) or `it.vbd`
