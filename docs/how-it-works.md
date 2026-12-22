@@ -1,6 +1,31 @@
 # How VoiceBox works
 
-The long version. The [README](../README.md) has the short one, and the diagram.
+```
+ "Hull integrity at thirty percent."
+        │
+        ▼
+ 1. Pronounce   letters to phonemes      your lexicon, then a dictionary, then spelling rules
+        │
+        ▼
+ 2. Stress      which syllables lean     and where the line pauses
+        │
+        ▼
+ 3. Plan        how long, how high       every sound gets a length, every phrase a tune
+        │
+        ├────────────────────────┐
+        ▼                        ▼
+ 4. Formant tract           Unit voice
+    a mouth made of maths   recorded speech, re-sung to the plan
+        │                        │
+        └───────────┬────────────┘
+                    ▼
+               f32 samples
+```
+
+A **formant tract** makes sound from a model of the throat and mouth, so it needs no data. A **unit
+voice** joins tiny pieces of measured speech. Everything before that last step is shared.
+
+## Step by step
 
 **Pronunciation.** English uses the letter-to-sound rules of NRL Report 7948 (Elovitz et al., 1976,
 US Naval Research Laboratory - a public-domain government work), which scored ~90% of words and
@@ -92,20 +117,6 @@ it wrong.
 If a whole line has to be exactly right, hand in its phonemes directly:
 `parse_phonemes` reads them into segments for `plan_utterance`, and any phonemizer that writes
 ARPABET will do.
-
-## Across platforms
-
-- **Build before you link.** The xcframework and the Android `.so` files are build outputs and are
-  not committed. `web/voicebox.wasm` is committed, so a git install of the npm package works.
-- **No published binaries yet.** `Package.swift` points at the local xcframework, so a SwiftPM
-  dependency has to be a local checkout.
-- **What's covered by tests.** Every platform's test speaks the same reference line and checks its
-  length, energy and eight samples. Covered: macOS through `swift test`, the iOS simulator through
-  KMP, an Android device, Node, and Rust.
-- **Not bit-identical across platforms.** Platforms differ by at most 6e-7, because `sin` and `exp`
-  come from each platform's own maths library. That is 122 dB under the signal.
-- **Bad input is refused, not fatal.** Setters answer false or throw on what they refuse (a voice
-  name, a language, bytes that aren't a voice), and nothing a host passes crashes the engine.
 
 ## Making a unit voice
 

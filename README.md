@@ -1,41 +1,10 @@
 # VoiceBox
 
-**Text in, speech out, and no model anywhere.** A small speech synthesizer in Rust that fits a talking
-voice in about 200 KB.
+**Text in, speech out, and no model anywhere.** A small speech synthesizer in Rust: a 205 KB engine,
+plus about 200 KB for a voice. English and Italian, no dependencies, no network, and hundreds of times
+faster than real time on a laptop.
 
-- **Small:** a 205 KB engine, plus about 200 KB for a voice
-- **Fast:** hundreds of times faster than real time on a laptop
-- **Self-contained:** no dependencies, no weights, no network
-- **Everywhere:** Rust, Swift, Android, Kotlin Multiplatform and JavaScript
-- **Two languages:** English and Italian
-
-## Voices
-
-**[Listen to the samples](https://curzel.it/voicebox/)**: every voice, in English and Italian.
-
-| voice | plain | rich | settings |
-| --- | --- | --- | --- |
-| English woman | `en-female.vbu`, 217&nbsp;KB | `en-female-rich.vbu`, 870&nbsp;KB | `Voice::woman()` |
-| English man | `en-male.vbu`, 213&nbsp;KB | `en-male-rich.vbu`, 824&nbsp;KB | `Voice { f0: 85.0, ..Voice::man() }` |
-| Italian woman | `it-female.vbu`, 185&nbsp;KB | `it-female-rich.vbu`, 748&nbsp;KB | `Voice::woman()` |
-| Italian man | `it-male.vbu`, 187&nbsp;KB | `it-male-rich.vbu`, 732&nbsp;KB | `Voice { f0: 104.0, ..Voice::man() }` |
-
-Three synthetic voices need no file at all: `Voice::man()`, `Voice::woman()` and `Voice::ai()`.
-
-- **Voices come separately from the engine**, so you ship only the ones you need and save the space.
-- **Add a dictionary** for the common words the spelling rules get wrong: `en.vbd` (64 KB) or `it.vbd`
-  (21 KB). For Italian, also set `lang: Lang::It`.
-- **Sources and terms** are in [NOTICE](voices/NOTICE.md): the voices were cut from speech made by
-  text-to-speech models.
-
-Every voice can be bent:
-
-```rust
-let opts = Options {
-    voice: Voice { f0: 120.0, rate: 1.1, ..Voice::ai() },
-    ..Options::default()
-};
-```
+**[Listen to it](https://curzel.it/voicebox/)**
 
 ## Quick start
 
@@ -69,153 +38,54 @@ let speech = render_speech("Hull integrity at thirty percent.", &opts);
 // speech.samples: Vec<f32>, mono, at speech.sample_rate (44100 unless asked otherwise)
 ```
 
-You get samples back; playing them is up to your app.
+You get samples back; playing them is up to your app. The rest of the API is in
+[docs/rust-api.md](docs/rust-api.md).
 
-## Will it run on my hardware?
+It also runs on Swift, Android, Kotlin Multiplatform and JavaScript:
+[docs/platforms.md](docs/platforms.md) has the setup and an example for each.
 
-<table>
-  <thead>
-    <tr><th align="left">one core of</th><th align="left">CPU while speaking</th><th align="left">faster than real time</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>MacBook Air, Apple M3</td><td>0.2%</td><td>about 600×</td></tr>
-    <tr><td>NanoPi R76S, Cortex-A72 at 2.2 GHz</td><td>0.9%</td><td>about 110×</td></tr>
-    <tr><td>NanoPi R76S, Cortex-A53 at 2.0 GHz</td><td>2.2%</td><td>about 46×</td></tr>
-  </tbody>
-  <thead>
-    <tr><th align="left">an 8 second line</th><th align="left">peak memory</th><th align="left">of which</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>streamed, <code>UnitStream</code></td><td>45&nbsp;KB</td><td>30 KB of heap, 15 KB of stack</td></tr>
-    <tr><td>rendered whole, <code>render_speech</code></td><td>2.1 MB</td><td>nearly all samples</td></tr>
-  </tbody>
-</table>
+## Voices
 
-- **Raspberry Pi and the like:** yes, easily.
-- **ESP32, ESP32-S3:** it should fit, streamed, with about 500 KB of flash. Nobody has tried yet.
-- **Chips with no floating-point unit** (ESP32-C3): unlikely to keep up.
-- **Arduino Uno, Nano, Mega:** no, too little memory.
+Voices are separate files, so you ship only the ones you need. Rich ones sound better and take four
+times the space.
 
-## How it works
+| voice | plain | rich | settings |
+| --- | --- | --- | --- |
+| English woman | `en-female.vbu`, 217&nbsp;KB | `en-female-rich.vbu`, 870&nbsp;KB | `Voice::woman()` |
+| English man | `en-male.vbu`, 213&nbsp;KB | `en-male-rich.vbu`, 824&nbsp;KB | `Voice { f0: 85.0, ..Voice::man() }` |
+| Italian woman | `it-female.vbu`, 185&nbsp;KB | `it-female-rich.vbu`, 748&nbsp;KB | `Voice::woman()` |
+| Italian man | `it-male.vbu`, 187&nbsp;KB | `it-male-rich.vbu`, 732&nbsp;KB | `Voice { f0: 104.0, ..Voice::man() }` |
 
-```
- "Hull integrity at thirty percent."
-        │
-        ▼
- 1. Pronounce   letters to phonemes      your lexicon, then a dictionary, then spelling rules
-        │
-        ▼
- 2. Stress      which syllables lean     and where the line pauses
-        │
-        ▼
- 3. Plan        how long, how high       every sound gets a length, every phrase a tune
-        │
-        ├────────────────────────┐
-        ▼                        ▼
- 4. Formant tract           Unit voice
-    a mouth made of maths   recorded speech, re-sung to the plan
-        │                        │
-        └───────────┬────────────┘
-                    ▼
-               f32 samples
-```
-
-A **formant tract** makes sound from a model of the throat and mouth, so it needs no data. A **unit
-voice** joins tiny pieces of measured speech. Everything before that last step is shared.
-
-[The long version](docs/how-it-works.md)
+- **No voice file at all:** `Voice::man()`, `Voice::woman()` and `Voice::ai()` also work alone. They
+  sound more robotic.
+- **Add a dictionary** for the common words the spelling rules get wrong: `en.vbd` (64 KB) or `it.vbd`
+  (21 KB).
+- **For Italian**, also set `lang: Lang::It`.
+- **Change any voice** by its fields: `Voice { f0: 120.0, rate: 1.1, ..Voice::ai() }`.
 
 ## Writing for it
 
 - **Punctuation** sets the pauses and the tune.
 - **Emphasis** is `*stars*` or CAPITALS.
-- **Titles** before a name are said whole: `Dr. Smith`.
+- **Titles** before a name are said whole: `Dr. Smith`. Other abbreviations are not expanded.
 - **Numbers** are read digit by digit, so write "forty-two".
+- **A word that comes out wrong** can be spelled in ARPABET:
+  `opts.lexicon.insert("yacht".into(), "Y AA1 T".into())`.
 
-If a word comes out wrong, spell it in ARPABET:
+## Will it run on my hardware?
 
-```rust
-opts.lexicon.insert("yacht".into(), "Y AA1 T".into());
-```
+| one core of | CPU while speaking | faster than real time |
+| --- | --- | --- |
+| MacBook Air, Apple M3 | 0.2% | about 600× |
+| NanoPi R76S, Cortex-A72 at 2.2 GHz | 0.9% | about 110× |
+| NanoPi R76S, Cortex-A53 at 2.0 GHz | 2.2% | about 46× |
 
-## Platforms
+An 8 second line peaks at 2.1 MB of memory rendered whole, or 45 KB streamed with `UnitStream`.
 
-<table>
-  <thead>
-    <tr><th align="left">platform</th><th align="left">where</th><th align="left">voices</th><th align="left">build</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Rust</td><td>this crate</td><td><code>include_bytes!</code> what you need</td><td><code>cargo build</code></td></tr>
-    <tr><td>Swift</td><td><code>platforms/apple</code>: SwiftPM, product <code>VoiceBox</code></td><td><details><summary>10 products, one for each file</summary><code>VoiceBoxEnFemale</code><br><code>VoiceBoxEnFemaleRich</code><br><code>VoiceBoxEnMale</code><br><code>VoiceBoxEnMaleRich</code><br><code>VoiceBoxItFemale</code><br><code>VoiceBoxItFemaleRich</code><br><code>VoiceBoxItMale</code><br><code>VoiceBoxItMaleRich</code><br><code>VoiceBoxEnDictionary</code><br><code>VoiceBoxItDictionary</code></details></td><td><code>tools/build-apple.sh</code></td></tr>
-    <tr><td>Android</td><td><code>platforms/android</code>: Gradle module <code>:voicebox</code></td><td><details><summary>10 modules, one for each file</summary><code>:voice-en-female</code><br><code>:voice-en-female-rich</code><br><code>:voice-en-male</code><br><code>:voice-en-male-rich</code><br><code>:voice-it-female</code><br><code>:voice-it-female-rich</code><br><code>:voice-it-male</code><br><code>:voice-it-male-rich</code><br><code>:voice-en-dictionary</code><br><code>:voice-it-dictionary</code></details></td><td><code>tools/build-android.sh</code></td></tr>
-    <tr><td>KMP</td><td><code>platforms/kmp</code>: <code>:voicebox</code>, Android and iOS</td><td>bytes: the Android modules, or files in the iOS app bundle</td><td>both of the above</td></tr>
-    <tr><td>JavaScript</td><td><code>package.json</code> + <code>web/</code>: wasm, browser and Node</td><td><code>voicebox/voices/&lt;file&gt;</code>, fetched or imported as needed</td><td><code>tools/build-web.sh</code></td></tr>
-  </tbody>
-</table>
-
-Each has one class with `speak`, `sampleRate`, `duration`, `phonemes` and `set`.
-
-```swift
-import VoiceBox
-import VoiceBoxEnFemale
-import VoiceBoxEnDictionary
-
-let vb = try VoiceBox(voice: .woman, units: EnFemale.bytes, dictionary: EnDictionary.bytes)
-let samples = vb.speak("Hull integrity at thirty percent.")   // [Float] at vb.sampleRate
-```
-
-```kotlin
-// Android: implementation(project(":voicebox")), plus the :voice-* modules you want
-val vb = VoiceBox(units = EnFemale.bytes(context), dictionary = EnDictionary.bytes(context))
-val samples = vb.speak("Hull integrity at thirty percent.")   // FloatArray at vb.sampleRate
-vb.close()
-```
-
-```js
-// npm install github:curzel-it/voicebox
-import { VoiceBox, fetchVoice } from "voicebox";
-const vb = await VoiceBox.create({
-  voice: "woman",
-  units: await fetchVoice(new URL("voicebox/voices/en-female.vbu", import.meta.url)),
-  dictionary: await fetchVoice(new URL("voicebox/voices/en.vbd", import.meta.url)),
-});
-const samples = vb.speak("Hull integrity at thirty percent.");   // Float32Array at vb.sampleRate
-vb.free();
-```
-
-The Swift and Android libraries have to be built from a checkout first: there are no published
-binaries yet.
-
-## The Rust API
-
-`render_speech` is most of it. It also returns the timed sounds, for moving a mouth.
-
-<details>
-<summary>Everything else</summary>
-
-<table>
-  <thead>
-    <tr><th align="left">item</th><th align="left">what it is</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><code>render_speech(text, &amp;opts)</code></td><td>text to samples; deterministic for the same text, voice and seed</td></tr>
-    <tr><td><code>speech_duration(text, &amp;opts)</code></td><td>how long saying it would take, in seconds, without synthesizing it</td></tr>
-    <tr><td><code>Options</code></td><td><code>voice</code>, <code>lang</code>, <code>lexicon</code>, <code>dictionary</code>, <code>units</code>, <code>sample_rate</code>, <code>seed</code></td></tr>
-    <tr><td><code>UnitVoice::parse(bytes)</code></td><td>a unit voice read in place; put it in <code>Options::units</code></td></tr>
-    <tr><td><code>Dictionary::parse(bytes)</code></td><td>a pronouncing dictionary read in place; put it in <code>Options::dictionary</code></td></tr>
-    <tr><td><code>Voice::man()</code> / <code>woman()</code> / <code>ai()</code></td><td>the three; every field is public, so bend one with struct update syntax</td></tr>
-    <tr><td><code>Voice::set(key, value)</code></td><td>one knob by its field name, as the command line does it</td></tr>
-    <tr><td><code>text_to_segments(text, lang, &amp;lexicon)</code></td><td>stop after pronunciation, e.g. to cache it</td></tr>
-    <tr><td><code>plan_utterance(&amp;segments, &amp;voice)</code></td><td>stop after timing, e.g. for lipsync</td></tr>
-    <tr><td><code>render_utterance(&amp;plan, &amp;voice, sr, seed)</code></td><td>the formant synthesizer alone</td></tr>
-    <tr><td><code>render_unit_plan(&amp;plan, &amp;voice, &amp;units, sr, seed)</code></td><td>the unit synthesizer alone</td></tr>
-    <tr><td><code>UnitStream::new(&amp;plan, &amp;voice, &amp;units, seed)</code></td><td>the same line 32 samples at a time, for a device with no room for it</td></tr>
-    <tr><td><code>PHONEMES</code> / <code>parse_phonemes(str)</code></td><td>the inventory, and a phoneme string read into segments <code>plan_utterance</code> takes</td></tr>
-    <tr><td><code>encode_wav(&amp;samples, sr)</code></td><td>16-bit mono PCM</td></tr>
-  </tbody>
-</table>
-
-</details>
+- **Raspberry Pi and the like:** yes, easily.
+- **ESP32, ESP32-S3:** it should fit, streamed, with about 500 KB of flash. Nobody has tried yet.
+- **Chips with no floating-point unit** (ESP32-C3): unlikely to keep up.
+- **Arduino Uno, Nano, Mega:** no, too little memory.
 
 ## Commands
 
@@ -273,13 +143,11 @@ cargo run --release --example dictionary -- <words.tsv> voices/it.vbd <counts.tx
 
 </details>
 
-## Known limits
+## More
 
-- Unusual English words can come out wrong; `lexicon` fixes them.
-- Numbers and most abbreviations are not expanded.
-- Recorded voices have a metallic edge, the rich ones less.
-- Not yet run on a microcontroller.
-- No singing, whispering or emotion beyond emphasis.
+- [How it works](docs/how-it-works.md), and its [known limits](docs/how-it-works.md#known-limits-in-full)
+- [Platforms](docs/platforms.md): Swift, Android, Kotlin Multiplatform and JavaScript
+- [The Rust API](docs/rust-api.md)
 
 ## License
 
